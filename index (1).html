@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双人纪念小站</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  width:100vw;height:100vh;overflow:hidden;
+  background:#fff;
+  font-family:system-ui, sans-serif;
+}
+/* 顶部二次元背景区域 */
+.top-bg{
+  width:100%;height:42%;
+  background:linear-gradient(#c6e4ff,#ffd6e7);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;}
+/* 双人头像卡片 */
+.love-card{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  background:rgba(255,255,255,0.35);
+  backdrop-filter:blur(8px);
+  padding:16px 30px;
+  border-radius:99px;
+}
+.avatar{
+  width:50px;height:64px;border-radius:50%;
+  object-fit:cover;border:2px solid #fff;
+}
+.heart-icon{
+  font-size:28px;color:#ff4d79;
+}
+.name-text{
+  text-align:center;margin-top:6px;font-size:14px;color:#333;
+}
+/* 计时文字区域 */
+.time-box{
+  text-align:center;padding:30px 0;
+  background:#f8f9fc;
+}
+.time-title{
+  font-size:16px;color:#999;margin-bottom:10px;
+}
+.time-num{
+  font-size:26px;color:#222;font-weight:500;
+}
+/* 底部功能按钮栏 */
+.fun-bar{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  padding:0 20px;
+}
+.fun-item{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 0;
+  background:#f0f4ff;
+  border-radius:12px;
+  text-align:center;
+}
+.fun-icon{
+  width:26px;height:26px;margin-bottom:6px;
+}
+.fun-desc{
+  font-size:12px;color:#555;
+}
+</style>
+</head>
+<body>
+<div class="top-bg">
+  <div class="love-card">
+    <div class="user">
+     <img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEYot9qc_r0z2xP4TI9Q-ujKMDhTmQFyQACnCcAAtsboFfFvYypezF71j0E.jpg" alt="jia" width="50px" height="50px" style="border-radius:50%">
+      <div class="name-text">甲</div>
+    </div>
+    <div class="heart-icon">❤</div>
+    <div class="user">
+      <img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEYo2VqdAABP_ayhzpAWo_3BuSS2Uw2sPEAAjkoAALbG6BXLMZBQAsrlhc9BA.jpg" alt="xing" width="50px" height="50px" style="border-radius:50%">
+      <div class="name-text">星</div>
+    </div>
+  </div>
+</div>
+
+<div class="time-box">
+  <div class="time-title">这是我们一起走过的</div>
+  <div class="time-num" id="timer">169天 11时 34分 51秒</div>
+</div>
+
+<div class="fun-bar">
+  <!-- 朴实文章 点击模块 -->
+  <div class="fun-item" id="articleBtn">
+    <div class="fun-icon">📄</div>
+    <div class="fun-desc">—— 人间烟火，有幸是你 ——<br>
+    <p><br>>>平凡朝夕，岁岁与你相伴<<</p >
+    <p>虽然只有三餐四季，但可以是岁岁年年</p>
+    </div>
+  </div>
+
+  <div class="fun-item">
+    <div class="fun-icon">📖</div>
+    <div class="fun-desc">独白留言
+    <p>今天是七夕节，也许这个礼物不算特别，说真心话，遇到你，我感觉我真的好幸福啊，谢谢你陪着我，我永远都爱你。宝宝七夕节快乐!
+    </div>
+  </div>
+  <div class="fun-item">
+    <div class="fun-icon">💬</div>
+    <div class="fun-desc">从相遇走到现在，一百多个日夜，没有华丽的桥段，只有无数个普通但又温暖的瞬间。一起打发无聊的傍晚，分享零碎的小事，包容彼此的小脾气。我不奢求多么盛大的未来，只希望能永远和你在一起。</div>
+  </div>
+</div>
+
+<script>
+// 在这里修改你们的在一起起始时间：年,月,日,时,分,秒
+const startDate = new Date(2026,1,17,19,0,0);
+function updateTime(){
+  const now = new Date();
+  let diff = now - startDate;
+  if(diff < 0) diff = 0;
+  const day = Math.floor(diff / (1000*60*60*24));
+  const hour = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const minute = Math.floor((diff % (1000*60*60)) / (1000*60));
+  const second = Math.floor((diff % (1000*60)) / 1000);
+  document.getElementById('timer').innerText = `${day}天 ${hour}时 ${minute}分 ${second}秒`;
+}
+updateTime();
+setInterval(updateTime,1000);
+</script>
+</body>
+</html>
